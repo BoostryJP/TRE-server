@@ -75,7 +75,7 @@ jobs:
           pattern: 'pytest-*'
           path: cov/
           merge-multiple: true
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - name: Install junit-report-merger
@@ -84,7 +84,7 @@ jobs:
         run: jrm cov/pytest.xml "cov/pytest-*.xml"
       - name: Pytest coverage comment
         id: coverageComment
-        uses: MishaKav/pytest-coverage-comment@4cfb48edc8f875ac019afdcfd97c48d78ad2b723 # v1.13.1
+        uses: MishaKav/pytest-coverage-comment@a255dd87cfff6302226bd9fc87f2bee34666817d # v1.13.3
         with:
           report-only-changed-files: true
           pytest-xml-coverage-path: cov/coverage.xml
